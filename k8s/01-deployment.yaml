@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: registry.demo1.ailab.infocepo.com/tinyasr-web:1.0.0
+          image: registry.demo1.ailab.infocepo.com/tinyasr-web:1.1.0
           ports:
             - containerPort: 80
           resources:

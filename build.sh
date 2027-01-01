@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # build.sh — construit et pousse l'image de la démo TinyASR WASM via le DinD du cluster.
-# Usage : bash build.sh [TAG]   (défaut : 1.0.0)
+# Usage : bash build.sh [TAG]   (défaut : 1.1.0)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-TAG="${1:-1.0.0}"
+TAG="${1:-1.1.0}"
 CLI="$HOME/work/docker-build/docker-build-cli.sh"
 export KUBE_NAMESPACE=demo1
 

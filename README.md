@@ -32,18 +32,18 @@ poids **originaux** (Apache-2.0) et le moteur WASM pré-buildé du dépôt amont
 - `k8s/` + `deploy.sh` + `build.sh` — déploiement demo1 (nginx image, ingress `public`,
   cert-manager `letsencrypt-prod`).
 
-## Perf
+## Studio
 
-Chiffres amont : ~65× temps réel en WASM mono-thread, ~90×+ en 4 threads (Chrome).
-QA local (2027-01-01) : « Ready (4 threads) », 23,5 s d'audio FR transcrites en < 1 s
-(première passe streaming), 0 erreur JS.
+Choix direct de langue ou détection automatique. Le signal du micro anime le canevas ;
+les fichiers affichent leurs pics audio. Export TXT, copie et sauvegarde WAV du dernier enregistrement.
+La vitesse affichée mesure le traitement du moteur, pas le téléchargement ni le décodage.
 
 ## Commandes
 
 ```bash
 python3 serve.py 8087        # serveur local avec COOP/COEP → http://127.0.0.1:8087/web/
-python3.12 qa.py             # QA Playwright : moteur + sélection FR + transcription fichier
-bash build.sh 1.0.0          # build+push image via le DinD du cluster (demo1)
+mkdir -p qa && TMPDIR="$PWD/qa" python3.12 qa.py             # QA Playwright : moteur + sélection FR + transcription fichier
+bash build.sh 1.1.0          # build+push image via le DinD du cluster (demo1)
 bash deploy.sh               # apply k8s/ + rollout + vérif HTTPS/SHA/headers
 ```
 

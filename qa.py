@@ -17,66 +17,35 @@ os.makedirs(QA_DIR, exist_ok=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
         executable_path=os.environ.get("CHROME", "/snap/bin/chromium"),
-        args=["--no-sandbox"],
+        args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
     )
     page = browser.new_page(viewport={"width": 1280, "height": 900})
     errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("pageerror", lambda e: (print(e),errors.append(str(e))))
     page.on("console", lambda m: print("[console]", m.type, m.text[:160]) if m.type == "error" else None)
 
     page.goto(URL, wait_until="domcontentloaded")
 
-    # 1. Engine ready : l'input fichier s'active quand le WASM est initialisé.
-    page.wait_for_function("!document.getElementById('file').disabled", timeout=120_000)
-    info = page.evaluate(
-        """() => ({
-            status: document.getElementById('status').textContent,
-            iso: self.crossOriginIsolated,
-            sab: typeof SharedArrayBuffer === 'function',
-            hwConcurrency: navigator.hardwareConcurrency,
-            nModels: document.querySelectorAll('#model option').length,
-            modelValue: document.getElementById('model').value,
-        })"""
-    )
-    print("ENGINE:", info)
-
-    # 2. Pack français + langue fr.
-    page.evaluate(
-        """() => {
-            const sel = document.getElementById('model');
-            const idx = MODELS.findIndex(m => m.file === 'fr-de.tzf');
-            sel.value = String(idx);
-            sel.dispatchEvent(new Event('change', {bubbles: true}));
-            const lang = document.getElementById('lang');
-            lang.value = 'fr';
-            lang.dispatchEvent(new Event('change', {bubbles: true}));
-            return {idx, lang: lang.value};
-        }"""
-    )
-    print("SELECTED:", page.evaluate("() => ({model: document.getElementById('model').selectedOptions[0].textContent, lang: document.getElementById('lang').value})"))
-
-    # 3. Upload du fichier audio.
-    t0 = time.time()
-    page.set_input_files("#file", AUDIO)
-    print("uploaded", AUDIO, os.path.getsize(AUDIO), "bytes")
-
-    # 4. Attente du texte (le pack fr-de ~32 Mo se décompresse puis infère).
-    page.wait_for_function(
-        """() => {
-            const t = document.getElementById('out').textContent.trim();
-            return t && !t.startsWith('Transcript appears');
-        }""",
-        timeout=240_000,
-    )
-    elapsed = time.time() - t0
-    text = page.evaluate("() => document.getElementById('out').innerText")
-    status = page.evaluate("() => document.getElementById('status').textContent")
-    print(f"TRANSCRIBED in {elapsed:.1f}s | status: {status}")
-    print("--- OUTPUT ---")
-    print(text.strip()[:2000])
-    print("--- END ---")
-    page.screenshot(path=os.path.join(QA_DIR, "transcribed.png"), full_page=True)
-    print("errors:", errors[:5])
-    assert not errors, f"page errors: {errors}"
+    page.set_default_timeout(12000)
+    page.wait_for_selector('#importer:enabled',timeout=45000)
+    assert page.evaluate('crossOriginIsolated')
+    for w in [1280,320,390]:
+        page.set_viewport_size(dict(width=w,height=880))
+        page.wait_for_timeout(150)
+        page.screenshot(path=f'qa/{w}.png',full_page=True)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.select_option('#language','fr')
+    page.set_input_files('#file',AUDIO)
+    page.wait_for_function("document.querySelector('#status').textContent.startsWith('Terminé')",timeout=90000)
+    print(page.inner_text('#status'),page.inner_text('#engine'),page.inner_text('#count'),page.inner_text('#out')[:120])
+    assert 'bonjour' in page.inner_text('#out').lower()
+    page.screenshot(path='qa/result.png',full_page=True)
+    with page.expect_download() as dl: page.click('#txt')
+    assert dl.value.path().read_text()==page.inner_text('#out').strip()
+    page.context.grant_permissions(['clipboard-read','clipboard-write']);page.click('#copy');page.wait_for_selector('#toast');assert page.inner_text('#toast')=='Texte copié';print('copie OK')
+    page.once('dialog',lambda d:d.accept());page.click('#clear')
+    assert page.is_disabled('#copy')
+    page.click('#mic');page.wait_for_selector('#mic.on');page.wait_for_timeout(1300);page.click('#mic')
+    page.wait_for_selector('#save');print('micro simulé OK')
+    assert not errors,errors
     browser.close()
-print("QA OK")

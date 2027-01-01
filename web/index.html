@@ -1,64 +1,29 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tinyasr on device</title>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyASR · Studio de transcription</title><link rel="icon" href="data:,">
 <style>
-:root {
-  --bg: #f6f6f4; --surface: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --faint: #a3a39d; --line: #e4e3df;
-  --accent: #2f6fde; --live: #c23b2b; --hl: #fff1b8;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #151514; --surface: #1e1e1c; --text: #ececea; --muted: #a3a39d; --faint: #6b6b66; --line: #2e2e2b;
-          --accent: #6b9cf0; --live: #e06a5b; --hl: #4a4220; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 20px; font-weight: 600; margin: 0 0 2px; }
-a { color: var(--accent); }
-.sub { color: var(--muted); font-size: 13px; }
-.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 12px; }
-button, select, label.file { max-width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
-button, label.file { cursor: pointer; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-button.on { background: var(--live); border-color: var(--live); color: #fff; }
-button:disabled, select:disabled { opacity: .5; cursor: default; }
-label.file input { display: none; }
-#status { color: var(--muted); font-size: 13px; min-height: 20px; margin: 8px 0; }
-#lid { color: var(--muted); font-size: 12px; margin: -4px 0 8px; font-variant-numeric: tabular-nums; }
-#player { width: 100%; margin: 8px 0; display: none; max-height: 360px; border-radius: 8px; }
-#dl { position: sticky; top: 0; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
-#out { unicode-bidi: plaintext; text-align: start; /* Persian lines right-to-left, each line by its own text */ background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-height: 200px;
-       max-height: 60vh; overflow-y: auto; font-size: 17px; line-height: 1.6; white-space: pre-wrap; }
-.tail { color: var(--muted); }
-.w.click { cursor: pointer; border-radius: 3px; }
-.w.now { background: var(--hl); }
-.empty { color: var(--faint); font-size: 15px; }
-progress { width: 160px; height: 8px; vertical-align: middle; }
-</style>
-</head>
-<body>
-<main>
-  <h1>tinyasr on device</h1>
-  <div class="sub">Speech recognition running in this page (WebAssembly): no audio leaves the device.
-    <a href="https://github.com/dkaraush/tinyasr">tinyasr</a></div>
-  <div class="bar">
-    <button id="mic" class="primary" disabled>● Record</button>
-    <select id="model" disabled></select>
-    <select id="lang" disabled></select>
-    <label class="file" id="filebtn">Transcribe a file…<input type="file" id="file" accept="audio/*,video/*" disabled></label>
-    <button id="clear" disabled>Clear</button>
-    <button id="save" hidden>Save audio</button>
-  </div>
-  <div id="dl" hidden></div>
-  <div id="status">Loading…</div>
-  <div id="lid" hidden></div>
-  <video id="player" controls></video>
-  <div id="out"><span class="empty">Transcript appears here. Record, or drop an audio or video file on the page.</span></div>
-</main>
-
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--a:#76f6d2;--line:#ffffff1a;--sub:#a4b4bf}
+body{margin:0;background:radial-gradient(ellipse at 30% 0%,#112429,transparent 58%),#090e13;color:#eff8fa;font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+main{width:min(980px,92%);margin:auto;padding-bottom:40px}
+header,.row,nav,button,footer,h1,h2,.privacy,label{display:flex;align-items:center;gap:10px}
+header,.row,footer{justify-content:space-between}header{padding:30px 0 24px}h1,h2{margin:0;font-size:23px;letter-spacing:-.8px}h1 span{font-weight:400;color:var(--sub);font-size:16px;border-left:1px solid var(--line);padding-left:14px;margin-left:4px;letter-spacing:0}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}h1 svg{color:var(--a);width:34px;height:34px;stroke-width:2.6}.privacy{color:#abdfd1;font-size:13px}
+section{background:#121a22;border:1px solid var(--line);border-radius:23px;overflow:hidden;margin-bottom:20px;box-shadow:0 12px 45px #0002}
+#scope{position:relative;background:radial-gradient(ellipse at 60% 100%,#13414b,transparent 73%),#0a161e;height:234px;isolation:isolate}canvas{position:absolute;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+#scope .row{padding:21px 26px}#source,footer,#count{font:12px ui-monospace,monospace;color:var(--sub)}#source{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.7px}#source:before{content:'';display:inline-block;width:8px;height:8px;background:var(--a);border-radius:50%;margin-right:9px;box-shadow:0 0 14px var(--a)}body.live #source:before{background:#ff797d}#clock{font:21px ui-monospace,monospace}#scope small{position:absolute;bottom:15px;width:100%;text-align:center;color:#b5cdd1}
+.controls{padding:20px 24px;border-top:1px solid var(--line);flex-wrap:wrap}button,select{background:#ffffff07;color:inherit;font:600 14px system-ui;border:1px solid #ffffff24;border-radius:12px;padding:0 16px;min-height:46px;cursor:pointer;justify-content:center;transition:background .18s,transform .18s}option{background:#14232c}select{max-width:275px;text-overflow:ellipsis}button:hover:enabled,select:hover:enabled{background:#ffffff15;transform:translateY(-1px)}:focus-visible{outline:3px solid #9ccfff;outline-offset:3px}button:disabled,select:disabled{opacity:.42;cursor:default}#mic{background:var(--a);color:#082522;min-width:160px}#mic:hover:enabled{background:#a2ffe5}#mic.on{background:#ff9497}label,#status,#dl,#lid,aside{color:var(--sub);font-size:13px}aside{padding:0 25px 19px;overflow-wrap:anywhere}#dl{color:var(--a)}progress{accent-color:var(--a);max-width:28%}#player{display:none;width:100%;max-height:360px}h2{font-size:18px;letter-spacing:-.4px}h2 svg{color:var(--a)}.tools{border-bottom:1px solid var(--line);padding:14px 23px;flex-wrap:wrap}.tools button{background:transparent;border:0;padding:0 10px;min-height:42px;font-size:13px;color:#cad7df}.tools nav{gap:2px}.tools button:disabled{opacity:.55}
+#out{unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:52vh;min-height:180px;padding:26px;font-size:18px;line-height:1.8}.empty{display:grid;place-content:center;text-align:center;min-height:130px;color:var(--sub);font-size:14px}.empty:before{content:'“';font:56px/.9 Georgia;color:#598a88}.tail{color:var(--sub)}.click{cursor:pointer;border-radius:4px}.click:hover,.now{background:var(--a);color:#082522}footer{padding:0 6px}a{color:inherit}.drag section:first-of-type{outline:2px dashed var(--a)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--a);color:#082522;border-radius:12px;padding:10px 20px}
+@media(max-width:760px){header{padding:18px 0}h1 span,.tools button span,.privacy span,label span{display:none}.privacy:after{content:'Audio local'}#scope{height:184px}.controls,.tools,#scope .row{padding:14px}.controls nav,label,select{width:100%;max-width:none}.controls button{flex:1;padding:0 6px;gap:6px;min-width:0!important}.tools button{width:40px;padding:0}.tools nav{margin-left:auto}h2{font-size:16px}aside{padding:0 15px 14px}#out{padding:16px;font-size:16px;min-height:150px}footer{font-size:11px}section{margin-bottom:14px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}#toast{left:10px}}
+@media(max-width:760px){#save svg,#txt svg{display:none}#save span,#txt span{display:inline;font-size:12px;color:var(--a)}.tools:has(#save:not([hidden])) nav{width:100%;justify-content:space-around}}
+</style><body><main>
+<header><h1><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg> TinyASR<span>Studio de transcription</span></h1><div class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><span>Votre audio reste sur cet appareil</span></div></header>
+<section aria-label="Source audio"><div id="scope"><canvas aria-hidden="true"></canvas><div class="row"><div id="source">ENTRÉE AUDIO</div><time id="clock">00:00</time></div><small id="hint">Enregistrez votre voix ou déposez un fichier ici</small></div>
+<div class="row controls"><nav><button id="mic" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0Z M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg> Enregistrer</button><button id="importer" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg> Importer</button><input hidden type="file" id="file" accept="audio/*,video/*" disabled></nav>
+<label><span>Langue</span><select id="language" aria-label="Langue de transcription" disabled><option value="auto">Détection automatique</option></select></label><div hidden><select id="model" disabled></select><select id="lang" disabled></select></div></div>
+<aside><div id="status" role="status">Initialisation du moteur…</div><div id="dl" hidden></div><div id="lid" hidden></div></aside><video id="player" controls playsinline></video></section>
+<section><div class="row tools"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 10h13M3 15h18M3 20h9"/></svg> Transcription</h2><nav><button id="save" title="WAV" aria-label="WAV" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> <span>WAV</span></button><button id="copy" title="Copier" aria-label="Copier" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h13v13H8ZM4 16H3V3h13v1"/></svg> <span>Copier</span></button><button id="txt" title="TXT" aria-label="TXT" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></svg> <span>TXT</span></button><button id="clear" title="Effacer" aria-label="Effacer" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg> <span>Effacer</span></button></nav></div><div id="out" tabindex="0"><span class="empty">Votre transcription apparaîtra ici.</span></div></section>
+<footer><span id="engine">WebAssembly</span><span id="count"></span><a href="https://github.com/dkaraush/tinyasr">TinyASR ↗</a></footer><div hidden role="status" id="toast"></div></main>
 <script id="threads-src" type="text/plain">
 // Each engine has its own memory and helpers: live recognition and language ID can run concurrently.
 let MEM, H = 0, ctl, runTask;
@@ -467,7 +432,7 @@ function fillLangs() {
   $("lang").hidden = auto();
   if (auto()) return;
   const M = MODELS[+$("model").value], keep = $("lang").value;
-  $("lang").innerHTML = M.langs.map(l => `<option value="${l}">${esc(langName(l))}</option>`).join("");
+  $("lang").innerHTML = M.langs.map(l => `<option value="${l}">${esc(french(l))}</option>`).join("");
   const ui = (navigator.language || "en").slice(0, 2);
   const v = variantOf(M, ui);
   $("lang").value = M.langs.includes(keep) ? keep : M.langs.includes(v) ? v : M.langs[0];
@@ -511,19 +476,19 @@ function getModel(i) {
   const M = MODELS[i];
   if (loaded[M.file]) return Promise.resolve();
   if (loading[M.file]) return loading[M.file].p;
-  let done; const p = new Promise(r => done = r); loading[M.file] = { p, done };
+  let done, fail; const p = new Promise((r,j) => {done=r;fail=j}); loading[M.file] = { p, done };
   (async () => {
     const dl = $("dl"); dl.hidden = false;
-    const show = (a, b) => dl.innerHTML = `Downloading the ${esc(M.name)} model… <progress value="${a}" max="${b || 1}"></progress> ${(a / 1e6).toFixed(1)} / ${(b / 1e6).toFixed(1)} MB`;
+    const show = (a, b) => dl.innerHTML = `Téléchargement · ${esc(M.name)}… <progress value="${a}" max="${b || 1}"></progress> ${(a / 1e6).toFixed(1)} / ${(b / 1e6).toFixed(1)} MB`;
     try {
       const r = await fetchModelFile(BASE + M.file);
       const total = +r.headers.get("content-length") || M.mb * 1e6, rd = r.body.getReader(), parts = [];
       let got = 0; show(0, total);
       for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; show(got, total); }
-      dl.innerHTML = `Loading the ${esc(M.name)} model…`;
+      dl.innerHTML = `Chargement · ${esc(M.name)}…`;
       const buf = await gunzip(await new Blob(parts).arrayBuffer());
       worker.postMessage({ type: "model", file: M.file, buf }, [buf]);
-    } catch (err) { dl.innerHTML = `Could not download ${esc(BASE + M.file)}: ${esc(err.message)}`; }
+    } catch (err) { delete loading[M.file]; dl.hidden=true; fail(new Error("Modèle indisponible : "+M.name)); }
   })();
   return p;
 }
@@ -544,7 +509,7 @@ const frozenEl = document.createElement("span"), openEl = document.createElement
 tailEl.className = "tail";
 function show() {
   const out = $("out");
-  if (!frozen.length && !openW.length && !tail.length) { out.innerHTML = '<span class="empty">Transcript appears here. Record, or drop an audio or video file on the page.</span>'; return; }
+  if (!frozen.length && !openW.length && !tail.length) { out.innerHTML = '<span class="empty">Votre transcription apparaîtra ici.</span>'; return; }
   if (!out.contains(frozenEl)) { out.innerHTML = ""; out.append(frozenEl, openEl, tailEl); }
   openEl.innerHTML = (frozen.length && openW.length && !openW[0].join ? " " : "") + spans(openW);
   tailEl.innerHTML = tail.length ? ((frozen.length || openW.length) && !tail[0].join ? " " : "") + spans(tail) : "";
@@ -567,11 +532,11 @@ function onWorker(ev) {
   const m = ev.data;
   if (m.type === "ready") {
     ready = true; ["mic", "model", "lang", "clear", "file"].forEach(id => $(id).disabled = false);
-    status(`Ready${m.threads > 1 ? ` (${m.threads} threads)` : ""}. The speech model downloads when you first use it (about 31 MB).`);
+    $('engine').textContent=`WASM · ${m.threads} threads`;busy(false);status('Prêt · Environ 31 Mo à télécharger à la première utilisation d’une langue.');
   } else if (m.type === "loaded") {
     loaded[m.file] = true; $("dl").hidden = true; loading[m.file].done();
   } else if (m.type === "error") {
-    status("Error: " + esc(m.text));
+    busy(false); status("Erreur : " + esc(m.text));
   } else if (m.type === "events") {
     if (m.reset) { paras[paras.length - 1].length = 0; openW = []; tail = []; renderFrozen(); }  // in place: rec.para stays this array
     for (const e of m.ev) {
@@ -583,13 +548,13 @@ function onWorker(ev) {
     }
     show();
   } else if (m.type === "progress") {
-    status(`Transcribing… <progress value="${m.done}" max="1"></progress> ${(100 * m.done).toFixed(0)}%`);
+    status(`Transcription… <progress value="${m.done}" max="1"></progress> ${(100 * m.done).toFixed(0)}%`);
   } else if (m.type === "filedone") {
-    status(`Done (${esc(langName(m.lang))}): ${(1 / m.rtf).toFixed(1)}× faster than real time on this device. Click a word to play from it.`);
+    $('hint').textContent='Lecture audio';status(`Terminé · ${esc(french(m.lang))} · ${(1 / m.rtf).toFixed(1)}× le temps réel · ${transcript()?'Cliquez sur un mot pour l’écouter.':'Aucune parole reconnue.'}`);
     busy(false);
   }
 }
-function busy(b) { ["mic", "model", "lang", "file"].forEach(id => $(id).disabled = b); }
+function busy(b) { ["mic", "model", "lang", "file", "language", "importer"].forEach(id => $(id).disabled = b);actions(); }
 // the language to recognize in: always one (picked by hand, or the last one tinylid was sure of)
 const theLang = () => auto() ? lastLang() : $("lang").value;
 
@@ -646,7 +611,7 @@ function speechOnly(a) {
   for (let f = 0; f < nf; f++) if (keep[f]) { out.set(a.subarray(f * hop, (f + 1) * hop), o); o += hop; }
   return out;
 }
-// tinylid on the first `sec` s of speech of x: {lang, p} when it is that sure (not "other"), null when it is not sure,
+// tinylid on the first `sec` s de parole of x: {lang, p} when it is that sure (not "other"), null when it is not sure,
 // undefined when there is not that much speech yet
 async function verdict(x, sec, minP) {
   const sp = speechOnly(x);
@@ -661,7 +626,7 @@ const likeliest = r => r.top.find(t => t.lang in MODEL_OF && t.p >= 0.1) || null
 // tinylid's last answer: its top 5 languages, the speech it heard, and whether that counted
 function showLid(r, sec, minP) {
   const el = $("lid"); el.hidden = false;
-  el.textContent = `tinylid, ${sec.toFixed(1)} s of speech: ` + r.top.map(t => `${t.lang} ${Math.round(100 * t.p)}%`).join(" · ")
+  el.textContent = `Détection · ${sec.toFixed(1)} s de parole: ` + r.top.map(t => `${t.lang} ${Math.round(100 * t.p)}%`).join(" · ")
     + (r.p >= minP && r.lang !== "other" ? "" : `  (not sure: needs ${Math.round(100 * minP)}%)`);
 }
 
@@ -669,12 +634,12 @@ function showLid(r, sec, minP) {
 $("model").onchange = fillLangs;
 $("mic").onclick = async () => {
   if (recording) { stopMic(); return; }
-  fileMode = false; $("player").style.display = "none"; $("save").hidden = true;
+  $("player").pause();fileMode = false; $("player").style.display = "none"; $("save").hidden = true;
   const startLang = auto() ? lastLang() : null;
   const mi = auto() ? MODEL_OF[startLang] : +$("model").value;
   busy(true);
   try {
-    if (!loaded[MODELS[mi].file]) status("Downloading the model…");
+    if (!loaded[MODELS[mi].file]) status("Téléchargement du modèle…");
     await getModel(mi);
     recAudio = [];
     newPara();  // a new recording, a new paragraph
@@ -693,20 +658,20 @@ $("mic").onclick = async () => {
             .catch(err => status("Microphone: " + esc(err.message)));
         } else if (heard < 2 * 16000 + x.length) {
           const t = recording.stream.getAudioTracks()[0], st = t?.getSettings?.() || {};
-          status(`No sound from the microphone "${esc(t?.label || "default")}" (${st.sampleRate || recording.ctx.sampleRate} Hz, peak ${peak ? (20 * Math.log10(peak)).toFixed(0) + " dBFS" : "exactly 0"}): it may be muted, or not the input you speak into.`);
+          status(`Aucun son du micro "${esc(t?.label || "default")}" (${st.sampleRate || recording.ctx.sampleRate} Hz, peak ${peak ? (20 * Math.log10(peak)).toFixed(0) + " dBFS" : "exactly 0"}): vérifiez le micro sélectionné et son volume.`);
         }
       }
-      recAudio.push(x.slice()); worker.postMessage({ type: "audio", x }, [x.buffer]);
+      meter(x);recAudio.push(x.slice()); worker.postMessage({ type: "audio", x }, [x.buffer]);
       if (auto()) autoStep(rec);
     };
     const { stream, ctx } = await openMic(true, onChunk);
     worker.postMessage({ type: "start", file: MODELS[mi].file, lang: code(MODELS[mi].file, startLang || theLang()) });
     recording = { stream, ctx, rec };
-    $("mic").disabled = false; $("mic").textContent = "■ Stop"; $("mic").classList.add("on");
-    status(auto() ? `Listening… (${esc(langName(startLang))}, detecting the language)` : "Listening…");
+    $("mic").disabled = false; started=performance.now();peaks=[];document.body.classList.add('live');$('source').textContent='MICRO EN DIRECT';$('hint').textContent='Enregistrement en cours';$('mic').textContent='■ Arrêter'; $("mic").classList.add("on");
+    status(auto() ? `Écoute… (${esc(french(startLang))}, détection de la langue)` : "Écoute…");
   } catch (err) { busy(false); status("Microphone: " + esc(err.message)); }
 };
-// one detection at a time, at 1, 2 and 5 s of speech (pauses do not count); a sure answer that is not the current language switches
+// one detection at a time, at 1, 2 and 5 s de parole (pauses do not count); a sure answer that is not the current language switches
 // (the model downloads if needed; the recording so far is replayed into it)
 function autoStep(rec) {
   if (rec.busy || rec.done || rec.step >= LID_AT.length) return;
@@ -720,12 +685,12 @@ function autoStep(rec) {
     if (!r) return;
     if (!r.sure) return;  // not sure: keep going (the next check hears more; at Stop the likeliest may be taken)
     if (!(r.lang in MODEL_OF)) {
-      if (recording?.rec === rec) status(`Listening… this sounds like ${esc(langName(r.lang))} (${Math.round(100 * r.p)}%), which no model recognizes yet; staying with ${esc(langName(rec.lang))}`);
+      if (recording?.rec === rec) status(`Écoute… langue probable : ${esc(french(r.lang))} (${Math.round(100 * r.p)}%), non prise en charge ; maintien : ${esc(french(rec.lang))}`);
       return;
     }
     if (r.lang === rec.lang) {
       rec.confirmed = true; saveLang(r.lang);
-      if (recording?.rec === rec) status(`Listening… ${esc(langName(r.lang))} (detected, ${Math.round(100 * r.p)}%)`);
+      if (recording?.rec === rec) status(`Écoute… ${esc(french(r.lang))} (détection, ${Math.round(100 * r.p)}%)`);
       return;
     }
     if (rec.confirmed && r.p < 0.8) return;  // a confirmed language moves only on a clearly surer answer (no ru/uk flip-flop)
@@ -755,14 +720,14 @@ async function finalCheck(rec) {
 }
 async function switchTo(rec, r, sure = true) {
   const mi = MODEL_OF[r.lang];
-  if (recording?.rec === rec) status(`Listening… switching to ${esc(langName(r.lang))} (${Math.round(100 * r.p)}%)${loaded[MODELS[mi].file] ? "" : ", downloading its model"}`);
+  if (recording?.rec === rec) status(`Écoute… passage à ${esc(french(r.lang))} (${Math.round(100 * r.p)}%)${loaded[MODELS[mi].file] ? "" : ", téléchargement du modèle"}`);
   await getModel(mi);
   if ((recording && recording.rec !== rec) || fileMode || rec.cleared || (rec.done && paras[paras.length - 1] !== rec.para)) return;  // something newer started meanwhile
   rec.lang = r.lang; rec.file = MODELS[mi].file;
   const live = recording?.rec === rec;
   worker.postMessage({ type: "replay", file: rec.file, lang: code(rec.file, r.lang), chunks: recAudio.map(c => c.slice()), finish: !live });
-  const what = `${esc(langName(r.lang))} (${sure ? "detected" : "likeliest, not sure"}, ${Math.round(100 * r.p)}%)`;
-  status(live ? `Listening… ${what}` : `Done: ${what}`);
+  const what = `${esc(french(r.lang))} (${sure ? "detected" : "likeliest, not sure"}, ${Math.round(100 * r.p)}%)`;
+  status(live ? `Écoute… ${what}` : `Terminé : ${what}`);
 }
 // The microphone at the device's own rate (a 16 kHz AudioContext on a 48 kHz input gives silence on some setups),
 // resampled to 16 kHz in the worklet (linear interpolation over a 3-tap average), 40 ms pieces to onChunk.
@@ -791,8 +756,8 @@ function stopMic() {
   closeMic(r);
   if (auto() && r.rec && !r.rec.cleared) finalCheck(r.rec);
   worker.postMessage({ type: "stop" });
-  $("mic").textContent = "● Record"; $("mic").classList.remove("on"); busy(false);
-  status("Stopped.");
+  document.body.classList.remove('live');$('source').textContent='MICRO';$('hint').textContent='Enregistrement terminé';level=0;draw();$('mic').innerHTML=idleMic; $("mic").classList.remove("on"); busy(false);
+  status("Enregistrement terminé.");
   $("save").hidden = !recAudio.length;
   // the recording becomes playable: click a word to hear it from there, words light up as it plays
   const pi = r.rec ? paras.indexOf(r.rec.para) : -1;
@@ -821,8 +786,9 @@ $("save").onclick = () => {
 };
 
 async function transcribeFile(f) {
-  if (!ready) return;
-  if (recording) stopMic();
+  if (!ready || $('file').disabled) return;
+  if(transcript()&&!confirm('Remplacer la transcription actuelle ?'))return;
+  resetStudio();$('source').textContent=f.name;$('hint').textContent='Analyse du fichier';
   fileMode = true; clearText(); $("save").hidden = true;
   const pl = $("player"); pl.src = URL.createObjectURL(f); pl.style.display = "block"; pl.dataset.p = "0";
   paraSrc[0] = pl.src;
@@ -831,11 +797,11 @@ async function transcribeFile(f) {
   busy(true);
   try {
     const mi = +$("model").value;
-    status(`Decoding ${esc(f.name)}…`);
+    status(`Décodage de ${esc(f.name)}…`);
     const tmp = new AudioContext(), dec = await tmp.decodeAudioData(await f.arrayBuffer()); tmp.close();
     const off = new OfflineAudioContext(1, Math.ceil(dec.duration * 16000), 16000);
     const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
-    const x = (await off.startRendering()).getChannelData(0).slice();
+    const x = (await off.startRendering()).getChannelData(0).slice();waveform(x);
     let L = auto() ? null : theLang(), file = MODELS[mi]?.file;
     if (auto()) {
       // all the speech tinylid can take (<= 30 s; the more it hears, the surer it is), else the shorter windows; else the
@@ -850,24 +816,84 @@ async function transcribeFile(f) {
         if (r?.sure) break;
       }
       let mi2;
-      if (r?.sure && r.lang in MODEL_OF) { L = r.lang; mi2 = MODEL_OF[L]; saveLang(L); status(`Detected ${esc(langName(L))} (${Math.round(100 * r.p)}%)…`); }
+      if (r?.sure && r.lang in MODEL_OF) { L = r.lang; mi2 = MODEL_OF[L]; saveLang(L); status(`Langue détectée : ${esc(french(L))} (${Math.round(100 * r.p)}%)…`); }
       else {
         // not sure: the likeliest, unless that is little more than a guess (LID_MOVE) and there is a remembered language
         const t = first && !first.sure ? likeliest(first) : null;
-        if (t && (t.p >= LID_MOVE || !savedLang())) { L = t.lang; mi2 = MODEL_OF[L]; status(`Language not clear; using the likeliest, ${esc(langName(L))} (${Math.round(100 * t.p)}%)…`); }
-        else { L = lastLang(); mi2 = MODEL_OF[L]; status(r?.sure ? `This sounds like ${esc(langName(r.lang))}, which no model recognizes yet; using ${esc(langName(L))}…` : `Language not clear; using ${esc(langName(L))}…`); }
+        if (t && (t.p >= LID_MOVE || !savedLang())) { L = t.lang; mi2 = MODEL_OF[L]; status(`Langue incertaine · choix probable : ${esc(french(L))} (${Math.round(100 * t.p)}%)…`); }
+        else { L = lastLang(); mi2 = MODEL_OF[L]; status(r?.sure ? `Langue probable : ${esc(french(r.lang))}, non prise en charge ; choix : ${esc(french(L))}…` : `Langue incertaine · choix : ${esc(french(L))}…`); }
       }
       file = MODELS[mi2].file;
       await getModel(mi2);
     } else await getModel(mi);
-    status("Transcribing…");
+    status("Transcription…");
     worker.postMessage({ type: "file", file, x, lang: code(file, L) }, [x.buffer]);
-  } catch (err) { busy(false); status("Could not decode the file: " + esc(err.message)); }
+  } catch (err) { resetStudio(); status("Import impossible : " + esc(err.message)); }
 }
-$("file").onchange = () => $("file").files[0] && transcribeFile($("file").files[0]);
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)transcribeFile(f)};
 document.addEventListener("dragover", ev => ev.preventDefault());
 document.addEventListener("drop", ev => { ev.preventDefault(); ev.dataTransfer.files[0] && transcribeFile(ev.dataTransfer.files[0]); });
-$("clear").onclick = clearText;
+
+const canvas=document.querySelector('canvas'), ctx2=canvas.getContext('2d'), idleMic=$('mic').innerHTML;
+let peaks=[], level=0, started=0, lastDraw=0;
+function draw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
+  canvas.width=w*d; canvas.height=h*d; ctx2.scale(d,d);
+  const c=ctx2,mid=h*.54;
+  if(peaks.length){
+    const p=$('player');
+    peaks.forEach((v,i)=>{c.fillStyle=i/peaks.length<p.currentTime/p.duration?'#8efadb':'#528b9b';c.fillRect(i*w/peaks.length,mid-v*h*.27,2,Math.max(2,v*h*.54))});return;
+  }
+  const phase=recording ? performance.now()/480 : 0;
+  const g=c.createLinearGradient(0,0,w,0);['#5698ff','#62ffe1','#bba0ff'].forEach((v,i)=>g.addColorStop(i/2,v));c.strokeStyle=g;
+  for(let j=0;j<52;j++){
+    const z=j/52;c.beginPath();c.globalAlpha=.16+.62*z*z;c.lineWidth=.85;
+    for(let i=0;i<=320;i++){
+      const x=i/320, a=Math.sin(Math.PI*x), v=Math.sin(x*16+z*4+phase)*Math.cos(6*x-z*2)+.32*Math.cos(x*31-z*5-phase);
+      c.lineTo(x*w,mid+h*a*(v*(.18+level*.08)+.15*(z-.5)));
+    }c.stroke();
+  }
+}
+new ResizeObserver(draw).observe(canvas);
+const stamp=s=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':');
+function meter(x){
+  const now=performance.now(); if(now-lastDraw<65)return; lastDraw=now;
+  $('clock').textContent=stamp((now-started)/1000);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  level=Math.min(1,Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length)*10); draw();
+}
+function waveform(x){
+  const n=Math.min(x.length,Math.floor(canvas.clientWidth/3));
+  peaks=Array.from({length:n},(_,i)=>{let v=0;for(let j=Math.floor(i*x.length/n);j<(i+1)*x.length/n;j+=Math.max(1,Math.floor(x.length/n/200)))v=Math.max(v,Math.abs(x[j]));return Math.sqrt(v)});
+  $('clock').textContent=stamp(x.length/16000);draw();
+}
+$('player').addEventListener('timeupdate',()=>{if(peaks.length){$('clock').textContent=stamp($('player').currentTime);draw()}});
+const language=$('language'), names=new Intl.DisplayNames(['fr'],{type:'language'}), opts=new Map();
+MODELS.forEach((m,i)=>m.langs.forEach(l=>{if(!opts.has(l)||m.file==='en-es-it-pt.tzf')opts.set(l,i)}));
+const french=l=>{try{return names.of(l)||l}catch{return langName(l)}};
+[...opts.keys()].sort((a,b)=>french(a).localeCompare(french(b),'fr')).forEach(l=>language.add(new Option(french(l),l)));
+language.onchange=()=>{
+  const l=language.value;$('model').value=l==='auto'?l:String(opts.get(l));fillLangs();
+  if(l!=='auto'){$('lang').value=l;$('lang').dispatchEvent(new Event('change'))}
+};
+$('importer').onclick=()=>$('file').click();
+const transcript=()=>$('out').querySelector('.empty')?'':$('out').innerText.trim();
+function actions(){const text=transcript();$('count').textContent=text?text.split(/\s+/).length+' mots':'';
+  $('copy').disabled=$('txt').disabled=!text;$('clear').disabled=$('file').disabled||(!text&&!$('player').src);
+}
+new MutationObserver(actions).observe($('out'),{childList:true,subtree:true});
+let toastTimer;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(transcript());$('toast').textContent='Texte copié'}catch{$('toast').textContent='Copie impossible · utilisez TXT'}
+  $('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2200)};
+$('txt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([transcript()],{type:'text/plain;charset=utf-8'}));a.download='transcription.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+function resetStudio(){
+  const p=$('player');p.pause();p.removeAttribute('src');p.load();p.style.display='none';clearText();recAudio=[];peaks=[];level=0;draw();
+  $('clock').textContent='00:00';$('source').textContent='ENTRÉE AUDIO';$('hint').textContent='Enregistrez votre voix ou déposez un fichier ici';
+  $('save').hidden=$('lid').hidden=$('dl').hidden=true;status('Prêt');actions();
+}
+$('clear').onclick=()=>{if(confirm('Effacer la transcription et retirer l’audio ?'))resetStudio()};
+document.addEventListener('dragover',e=>{e.preventDefault();if(!$('file').disabled)document.body.classList.add('drag')});
+for(const event of ['dragleave','drop'])document.addEventListener(event,()=>document.body.classList.remove('drag'));
 $("out").addEventListener("click", ev => {
   const w = ev.target.closest(".w.click"); if (!w) return;
   const pl = $("player"), t = +w.dataset.t;
@@ -892,7 +918,7 @@ if (!self.crossOriginIsolated && window.isSecureContext && "serviceWorker" in na
     if (!tried) location.reload();
   }).catch(err => console.warn("sw.js:", err));
 }
-boot().catch(err => status("Failed to start: " + esc(err.message)));
+boot().catch(err => status("Démarrage impossible : " + esc(err.message)));
 </script>
 </body>
 </html>
