@@ -1,0 +1,36 @@
+# tinyasr-web — démo TinyASR WASM (site statique nginx).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tinyasr-web
+  labels:
+    app: tinyasr-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tinyasr-web
+  template:
+    metadata:
+      labels:
+        app: tinyasr-web
+    spec:
+      containers:
+        - name: web
+          image: registry.demo1.ailab.infocepo.com/tinyasr-web:1.0.0
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+          securityContext:
+            runAsNonRoot: false

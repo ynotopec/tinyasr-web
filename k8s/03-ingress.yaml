@@ -1,0 +1,27 @@
+# Pattern demo1 : ingressClass `public`, cert-manager (letsencrypt-prod), ssl-redirect.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tinyasr-web-ingress
+  labels:
+    app: tinyasr-web
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: public
+  rules:
+    - host: tinyasr-web.ailab.infocepo.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tinyasr-web-svc
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - tinyasr-web.ailab.infocepo.com
+      secretName: tinyasr-web-tls
