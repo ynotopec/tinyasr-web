@@ -1,0 +1,38 @@
+# Third-party notices
+
+Ce dépôt mélange du travail original (**MIT**, voir `LICENSE`) et des composants
+tiers qui **conservent leur propre licence**. En cas de contradiction, les licences
+amont prévalent sur les fichiers de ce dépôt.
+
+## Moteur WASM et page de démo — Apache License 2.0
+
+- `web/tinyasr.wasm`, `web/tinyasr-mt.wasm`, `web/tinyasr-relaxed.wasm`,
+  `web/tinyasr-mt-relaxed.wasm`, `web/sw.js`, `web/build.sh`, `web/models.json` :
+  copiés de https://github.com/dkaraush/tinyasr (branche `main`, état du 2027-01-01),
+  Apache-2.0, copyright les contributeurs TinyASR.
+- `web/index.html` : dérivé de la page de démo amont. La couche « studio » ajoutée ici
+  (mise en page, visualiseur canvas, libellés français, exports, sélecteur de langue)
+  est le travail original de ce dépôt (MIT) ; le code d'inférence embarqué reste
+  Apache-2.0.
+- Texte de la licence : https://www.apache.org/licenses/LICENSE-2.0
+
+## Poids de modèles — Apache License 2.0
+
+- `models/fr-de.tzf.gz`, `models/en-ru-uk.tzf.gz`, `models/en-es-it-pt.tzf.gz`,
+  `models/silero_vad.onnx.gz`, `models/tinylid.bin.gz`, `models/tinypar.tpar.gz` :
+  téléchargés de https://huggingface.co/TelegramMessenger/TinyASR (branche `main`,
+  état du 2027-01-01).
+- Le projet amont énonce : « tinyasr, including the quantized models in `models/`
+  and float32 checkpoints in `checkpoints/`, is licensed under the Apache License 2.0 ».
+- Les modèles ont été entraînés principalement sur YODAS v3 (ESPnet, CC BY 3.0) ;
+  voir la dataset card amont pour l'attribution par source.
+
+## Détection d'activité vocale — MIT
+
+- Poids Silero VAD (embarqués dans les packs ci-dessus) :
+  https://github.com/snakers4/silero-vad — Copyright (c) 2020-present Silero Team, MIT.
+
+## Outils de déploiement — MIT (ce dépôt)
+
+- `Dockerfile`, `nginx.conf`, `k8s/`, `build.sh`, `deploy.sh`, `serve.py`, `qa.py`,
+  `fb_test.py`, `README.md` : travail original, MIT.

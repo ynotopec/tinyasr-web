@@ -52,6 +52,9 @@ Pour ajouter un pack : déposer le `.tzf.gz` dans `models/`, rebuild, redeploy
 
 ## Sources & licences
 
+- **Ce dépôt : MIT** pour le code original (studio, visualiseur, déploiement) —
+  voir [LICENSE](LICENSE) ; les composants tiers conservent leurs licences,
+  détaillées dans [NOTICE](NOTICE).
 - Moteur + démo : https://github.com/dkaraush/tinyasr (Apache-2.0)
 - Poids : https://huggingface.co/TelegramMessenger/TinyASR (Apache-2.0)
 - Conversion GGUF (non utilisée ici) : https://huggingface.co/amx-community/TinyASR-GGUF (GPL-3.0)
