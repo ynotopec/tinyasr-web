@@ -8,8 +8,12 @@ CLI="$HOME/work/docker-build/docker-build-cli.sh"
 export KUBE_NAMESPACE=demo1
 
 [[ -f "$HERE/Dockerfile" ]] || { echo "Dockerfile manquant" >&2; exit 1; }
-echo "==> build tinyasr-web:$TAG (contexte $HERE, ~105 Mo)"
-"$CLI" build "tinyasr-web:$TAG" "$HERE"
+# Contexte propre : exclut .git (race avec les ops git), test-data, qa, __pycache__.
+CTX="$(mktemp -d /tmp/tinyasr-ctx.XXXXXX)"
+trap 'rm -rf "$CTX"' EXIT
+rsync -a --exclude .git --exclude test-data --exclude qa --exclude __pycache__ "$HERE/" "$CTX/"
+echo "==> build tinyasr-web:$TAG (contexte $CTX, ~105 Mo)"
+"$CLI" build "tinyasr-web:$TAG" "$CTX"
 echo "==> push registry:5000/tinyasr-web:$TAG"
 "$CLI" push "tinyasr-web:$TAG"
 echo "==> catalogue registry"
