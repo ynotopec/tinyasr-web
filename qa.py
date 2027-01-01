@@ -36,7 +36,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.select_option('#language','fr')
     page.set_input_files('#file',AUDIO)
-    page.wait_for_function("document.querySelector('#status').textContent.startsWith('Terminé')",timeout=90000)
+    page.wait_for_selector('#status:has-text("Terminé")',timeout=90000)
     print(page.inner_text('#status'),page.inner_text('#engine'),page.inner_text('#count'),page.inner_text('#out')[:120])
     assert 'bonjour' in page.inner_text('#out').lower()
     page.screenshot(path='qa/result.png',full_page=True)
