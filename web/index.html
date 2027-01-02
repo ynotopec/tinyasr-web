@@ -432,7 +432,8 @@ function fillLangs() {
   $("lang").hidden = auto();
   if (auto()) return;
   const M = MODELS[+$("model").value], keep = $("lang").value;
-  $("lang").innerHTML = M.langs.map(l => `<option value="${l}">${esc(french(l))}</option>`).join("");
+  $("lang").replaceChildren();
+  M.langs.forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = french(l); $("lang").append(o); });
   const ui = (navigator.language || "en").slice(0, 2);
   const v = variantOf(M, ui);
   $("lang").value = M.langs.includes(keep) ? keep : M.langs.includes(v) ? v : M.langs[0];
@@ -455,8 +456,8 @@ function engineWorker(id) {
   return w;
 }
 async function boot() {
-  $("model").insertAdjacentHTML("beforeend", `<option value="auto">Auto-detect language</option>`);
-  for (const [i, M] of MODELS.entries()) $("model").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(M.name)}</option>`);
+  { const o = document.createElement("option"); o.value = "auto"; o.textContent = "Détection automatique"; $("model").append(o); }
+  for (const [i, M] of MODELS.entries()) { const o = document.createElement("option"); o.value = String(i); o.textContent = M.name; $("model").append(o); }
   $("model").value = "auto";
   fillLangs();
   lidBoot().catch(err => console.warn("tinylid:", err));

@@ -31,5 +31,7 @@ done
 HEADERS=$(curl -sSI --max-time 10 "https://$HOST/" | tr -d '\r')
 grep -qi "cross-origin-opener-policy: same-origin" <<<"$HEADERS" || { echo "ÉCHEC : header COOP absent" >&2; exit 1; }
 grep -qi "cross-origin-embedder-policy: require-corp" <<<"$HEADERS" || { echo "ÉCHEC : header COEP absent" >&2; exit 1; }
+grep -qi "content-security-policy:" <<<"$HEADERS" || { echo "ÉCHEC : header CSP absent" >&2; exit 1; }
+grep -qi "x-content-type-options: nosniff" <<<"$HEADERS" || echo "AVERTISSEMENT : nosniff absent" >&2
 grep -qi "cache-control: no-store" <<<"$HEADERS" || echo "AVERTISSEMENT : Cache-Control no-store absent du HTML" >&2
 echo "OK — https://$HOST sert le bon index.html (SHA $LOCAL_SHA), COOP/COEP présents."

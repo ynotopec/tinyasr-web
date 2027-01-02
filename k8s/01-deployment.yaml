@@ -1,4 +1,4 @@
-# tinyasr-web — démo TinyASR WASM (site statique nginx).
+# tinyasr-web — démo TinyASR WASM (site statique nginx, conteneur non-root).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,11 +15,20 @@ spec:
       labels:
         app: tinyasr-web
     spec:
+      # Durcissement pod : non-root (uid/gid 101 = nginx de l'image unprivileged),
+      # seccomp RuntimeDefault. Le root FS est en lecture seule ; seuls /tmp et
+      # /var/cache/nginx (pid + temp nginx) sont des emptyDir inscriptibles.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: web
-          image: registry.demo1.ailab.infocepo.com/tinyasr-web:1.1.0
+          image: registry.demo1.ailab.infocepo.com/tinyasr-web:1.2.0
           ports:
-            - containerPort: 80
+            - containerPort: 8080
           resources:
             requests:
               cpu: 10m
@@ -27,10 +36,30 @@ spec:
             limits:
               cpu: 200m
               memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           readinessProbe:
             httpGet:
               path: /
-              port: 80
+              port: 8080
             initialDelaySeconds: 2
-          securityContext:
-            runAsNonRoot: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
